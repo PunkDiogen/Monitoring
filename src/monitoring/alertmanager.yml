@@ -1,0 +1,34 @@
+global:
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'mizganzigan@gmail.com'
+  smtp_auth_username: 'mizganzigan@gmail.com'
+  smtp_auth_password: 'ckyipzlwkqocbnza'
+
+route:
+  receiver: 'alerts'
+  group_by: ['alertname']
+  group_wait: 10s            
+  group_interval: 30s         
+  repeat_interval: 5m       
+
+receivers:
+  - name: 'alerts'
+    email_configs:
+      - to: 'mizganzigan@gmail.com'
+        headers:
+          subject: '🚨 ALERT'
+        html: |
+          <h2>🚨 Сработал алерт!</h2>
+           {{ range .Alerts }}
+          <p><strong>{{ .Labels.alertname }}</strong> на {{ .Annotations.node }}{{ .Labels.container_label_com_docker_swarm_service_name }}: {{ .Annotations.value }}</p>
+          {{ end }}
+    
+    telegram_configs:
+      - api_url: https://api.telegram.org
+        bot_token: '8262755592:AAFi_K6Qs8txpEzm8LHv9cJ4syPV5p9WrjM'
+        chat_id: 177014859
+        message: |
+          🚨 ALERT
+          {{ range .Alerts }}
+          {{ .Labels.alertname }} на {{ .Annotations.node }} {{ .Labels.container_label_com_docker_swarm_service_name }}: {{ .Annotations.value }}
+          {{ end }}

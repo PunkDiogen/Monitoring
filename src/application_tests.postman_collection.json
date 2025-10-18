@@ -250,17 +250,17 @@
 		},
 		{
 			"key": "API_HOST",
-			"value": "localhost",
+			"value": "192.168.56.10",
 			"type": "default"
 		},
 		{
 			"key": "USERS_PORT",
-			"value": "8081",
+			"value": "80",
 			"type": "default"
 		},
 		{
 			"key": "GATEWAY_PORT",
-			"value": "8087",
+			"value": "80",
 			"type": "default"
 		},
 		{

@@ -1,0 +1,29 @@
+groups:
+  - name: critical_alerts
+    rules:
+      - alert: LowMemory
+        expr: node_memory_MemAvailable_bytes < 100 * 1024 * 1024
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          value: "{{ humanize $value }} bytes"
+          node: "{{ $labels.instance }}"
+         
+      - alert: HighContainerMemory
+        expr: container_memory_usage_bytes{name=~".+", id=~".*docker.*"} > 1 * 1024 * 1024 * 1024
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          value: "{{ humanize $value }} bytes"
+          service: "{{ $labels.container_label_com_docker_swarm_service_name }}"
+
+      - alert: HighCPU
+        expr: rate(container_cpu_usage_seconds_total{name=~".+", id=~".*docker.*"}[5m]) > 0.1
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          value: "{{ $value | humanize }}%"
+          service: "{{ $labels.container_label_com_docker_swarm_service_name }}"
